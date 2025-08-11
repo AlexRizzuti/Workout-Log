@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Workout Log</title>
+  <meta name="theme-color" content="#111111">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Workout Log</h1>
+    <button id="exportCsvBtn" title="Export CSV">Export</button>
+    <button id="importBtn" title="Import from CSV">Import</button>
+    <input type="file" id="importFile" accept=".csv" hidden>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Add Entry</h2>
+      <form id="entryForm">
+        <div class="row">
+          <label>Date</label>
+          <input type="date" id="date" required>
+        </div>
+        <div class="row">
+          <label>Exercise</label>
+          <input type="text" id="exercise" placeholder="e.g., Bench Press" required>
+        </div>
+        <div class="row two">
+          <div>
+            <label>Sets</label>
+            <input type="number" id="sets" min="1" max="20" value="3" required>
+          </div>
+          <div>
+            <label>Reps</label>
+            <input type="number" id="reps" min="1" max="50" value="8" required>
+          </div>
+          <div>
+            <label>Weight (kg)</label>
+            <input type="number" id="weight" step="0.5" min="0" value="0">
+          </div>
+        </div>
+        <div class="row">
+          <label>Notes</label>
+          <textarea id="notes" rows="2" placeholder="Optional"></textarea>
+        </div>
+        <button type="submit" class="primary" id="addBtn">Add</button>
+        <button type="button" id="clearFormBtn">Clear</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="listHeader">
+        <h2>Entries</h2>
+        <div class="filters">
+          <input type="search" id="search" placeholder="Search exercise or notes">
+          <select id="sortBy">
+            <option value="date_desc">Newest first</option>
+            <option value="date_asc">Oldest first</option>
+            <option value="exercise_asc">Exercise A→Z</option>
+          </select>
+        </div>
+      </div>
+      <ul id="entries"></ul>
+      <div id="emptyState" class="muted">No entries yet. Add your first set above.</div>
+    </section>
+  </main>
+
+  <template id="entryItemTpl">
+    <li class="entry">
+      <div class="left">
+        <div class="title"></div>
+        <div class="meta"></div>
+        <div class="notes"></div>
+      </div>
+      <div class="right">
+        <button class="edit">Edit</button>
+        <button class="delete">Delete</button>
+      </div>
+    </li>
+  </template>
+
+  <footer>
+    <button id="installBtn" hidden>Install App</button>
+    <span id="status" class="muted">Offline-ready once installed.</span>
+    <button id="darkModeBtn" title="Toggle dark mode">Dark</button>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
